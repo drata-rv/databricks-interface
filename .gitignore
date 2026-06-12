@@ -30,3 +30,4 @@ output/
 
 # Customer source artifacts -- not committed
 *.csv
+*.xlsx
