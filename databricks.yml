@@ -279,7 +279,7 @@ targets:
       # devices_table override, falling back to the top-level default) once that's confirmed
       # and it's time to test against the real device inventory.
       devices_client: "test"
-      devices_table: "example_test_catalog.example_schema.t_sccm_v_r_system_temp"
+      devices_table: "example_test_catalog.example_schema.t_sccm_r_system"
 
   prod:
     mode: production
