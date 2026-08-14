@@ -43,11 +43,12 @@ variables:
     default: "bbbbbbbbbbbbbbbb"
   secret_scope_name_prod:
     description: >
-      PLACEHOLDER -- Customer confirmed this scope was created 2026-07-13 but has not yet
-      sent the actual name. Holds databricks-client-id-prod / databricks-client-secret-prod
-      (or databricks-token-prod as a PAT fallback) plus DRATA_API_KEY / DRATA_CONNECTION_ID.
-      Do not deploy until this is set to the real scope name.
-    default: "CHANGE_ME_secret_scope_prod"
+      Confirmed 2026-08-14 -- example-prod-secret-scope, matching the dev/test naming pattern
+      (example-test-secret-scope). Holds databricks-host-prod / databricks-client-id-prod /
+      databricks-client-secret-prod (or databricks-token-prod as a PAT fallback). Contents
+      not yet verified populated -- confirm with dbutils.secrets.list(scope=
+      "example-prod-secret-scope") before relying on this for a real run.
+    default: "example-prod-secret-scope"
   secret_scope_name_test:
     description: >
       Confirmed 2026-08-04 via dbutils.secrets.listScopes() run directly against the test
@@ -304,7 +305,7 @@ targets:
     workspace:
       host: https://example-test.cloud.databricks.com
     variables:
-      secret_scope_name_prod: "CHANGE_ME_secret_scope_prod"
+      secret_scope_name_prod: "example-prod-secret-scope"
       secret_scope_name_test: "example-test-secret-scope"
       # 2026-08: moving devices to the real prod inventory (example_prod_catalog) now that the
       # test-only path is validated. devices_client/devices_table dropped -- both fall back
