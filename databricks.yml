@@ -322,8 +322,8 @@ targets:
       # used for the example_prod_catalog diagnostics this same day.
       host: "https://example-prod.cloud.databricks.com"
     run_as:
-      # STILL A PLACEHOLDER -- needs the prod service principal's Application ID (a UUID,
-      # not its display name "example-prod-secret-scope" -- see README's "Adding the job's
-      # service principal" section). `databricks bundle deploy -t prod` will not work
-      # correctly until this is a real Application ID.
-      service_principal_name: "CHANGE_ME_service_principal"
+      # Application ID of example-prod-secret-scope, confirmed 2026-08-14. Whoever runs
+      # `databricks bundle deploy -t prod` still needs CAN_USE granted on this exact SP --
+      # a separate permission from anything above, and from the SP's own workspace
+      # assignment (see README's "Adding the job's service principal" section).
+      service_principal_name: "00000000-0000-0000-0000-000000000000"
