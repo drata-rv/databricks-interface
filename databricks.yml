@@ -338,3 +338,14 @@ targets:
       # a separate permission from anything above, and from the SP's own workspace
       # assignment (see README's "Adding the job's service principal" section).
       service_principal_name: "00000000-0000-0000-0000-000000000000"
+    variables:
+      # secret_scope_default's top-level default ("example-test-secret-scope") is correct for the
+      # dev target (runs against the test workspace, where that scope lives) but wrong here --
+      # this target runs in the prod workspace, which doesn't have a example-test-secret-scope scope
+      # for the prod SP to read. Found 2026-08-18 by the customer contact via a real prod run
+      # PERMISSION_DENIED on secrets.get. NOTE: this only repoints which scope is read --
+      # confirm drata-api-key/drata-connection-id actually exist in example-prod-secret-scope
+      # (dbutils.secrets.list(scope="example-prod-secret-scope")) before assuming this alone fixes
+      # the run; if those two keys were never copied to the prod scope, expect the next error
+      # to be a secret-not-found instead.
+      secret_scope_default: "example-prod-secret-scope"
