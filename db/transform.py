@@ -478,13 +478,24 @@ _TEST_PASSING_FIELDS: Dict[str, Any] = {
 }
 
 
+_CUSTOMER_DOMAIN_RE = re.compile(r'@corp\.example', re.IGNORECASE)
+
+
 def apply_sandbox_overrides(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Replace @corp.example with @sandbox.corp.example in personnelId for sandbox testing."""
+    """Replace @corp.example (any case) with @sandbox.corp.example in personnelId for sandbox testing.
+
+    Case-insensitive match: personnelId here is the original-case email (unlike the
+    personnel pre-check in extract_devices.py, which lowercases before comparing) --
+    a real @Corp.example (capital N) record was left unrewritten by the old
+    case-sensitive check, got pushed with the real domain, and 404'd against Drata's
+    sandbox, which only has @sandbox.corp.example accounts. Confirmed 2026-08-18 via
+    a real prod sandbox run (personnelId=email:USER3@Corp.example).
+    """
     result = []
     for r in records:
         pid = r.get('personnelId')
-        if isinstance(pid, str) and '@corp.example' in pid:
-            r = {**r, 'personnelId': pid.replace('@corp.example', '@sandbox.corp.example')}
+        if isinstance(pid, str) and _CUSTOMER_DOMAIN_RE.search(pid):
+            r = {**r, 'personnelId': _CUSTOMER_DOMAIN_RE.sub('@sandbox.corp.example', pid)}
         result.append(r)
     return result
 
