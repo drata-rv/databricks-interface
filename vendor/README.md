@@ -68,7 +68,16 @@ If Databricks moves the job to a different environment with a different Python v
 via a deployment error, or printing `sys.version` from a task, as `smoke_test.py` does) rather
 than trusting the public `client`/`environment_version` documentation, which was wrong here.
 
-## Deliberately excluded: protobuf only
+## Deliberately excluded: protobuf and certifi
+
+After the regeneration command above, also delete `certifi-*.whl` from the output. Serverless
+installs with a platform constraint on certifi (`certifi>=<preinstalled version>`), so a vendored
+copy older than the preinstalled one fails the install with "Cannot install certifi ... conflicting
+dependencies" (seen 2026-12-03 with a vendored 2026.7.22 against `certifi>=2026.10.19`), and any
+pinned copy would break again the next time the platform moves on. `requests` only needs
+`certifi>=2017.4.17`, which the preinstalled copy satisfies.
+
+## Deliberately excluded: protobuf
 
 After the regeneration command above, delete `protobuf-*.whl` from the output before
 committing. Databricks' own serverless kernel bootstrap (`dbruntime`) depends on grpc/protobuf
