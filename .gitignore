@@ -31,3 +31,10 @@ output/
 # Customer source artifacts -- not committed
 *.csv
 *.xlsx
+
+# Customer files and extracts -- never commit
+docs/
+devices_*.json
+drata_swagger*.json
+guide-*.md
+DATABRICKS_INTEGRATION_PLAYBOOK.md

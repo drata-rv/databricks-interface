@@ -277,7 +277,7 @@ Credentials (host/token/client_id/client_secret/Drata API key) are **not** job p
 
 ### Prerequisites before deploying to `prod`
 
-None of the following block writing or merging code -- they block only the `prod` target deploy. the customer contact (Customer) replied 2026-07-13:
+None of the following block writing or merging code -- they block only the `prod` target deploy. The customer contact (Customer) replied 2026-07-13:
 
 - Tables will be available in `example-prod-workspace` once prod switches over -- confirmed, no further action needed.
 - Egress to `public-api.drata.com` is clear -- confirmed, no further action needed.
@@ -363,3 +363,7 @@ The SDK resolves credentials in this order with no code changes required:
 Set the appropriate environment variables in your CI/CD or orchestration platform to use the same scripts in deployed contexts.
 
 `get_client_for_env()` (used by the ETL pipeline, not `test_connection.py`) layers its own resolution on top: when running inside a Databricks Job, credentials are additionally resolvable via `dbutils.secrets.get()` against a per-workspace scope (`DATABRICKS_SECRET_SCOPE_PROD`/`_TEST`) -- see `db/secrets.py`. Within that resolution, OAuth M2M (`databricks-client-id-{workspace}` + `databricks-client-secret-{workspace}`) takes priority over a PAT (`databricks-token-{workspace}`) whenever both are present.
+
+## Keep customer data out of this repository
+
+This repository is public. Customer documents, spreadsheets, device extracts, hostnames, workspace URLs, warehouse ids, service principal ids, secret scope names, staff names and email addresses never go in code, tests, fixtures, comments, docs or commit messages. Use placeholders such as `example-test.cloud.databricks.com`, keep real values in `.env` or a Databricks secret scope, and keep customer files in a git-ignored local `docs/` folder.
