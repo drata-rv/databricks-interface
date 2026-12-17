@@ -232,3 +232,7 @@ The SDK resolves credentials in this order with no code changes required:
 3. Cloud-native auth (Azure CLI, AWS IAM, GCP service account)
 
 Set the appropriate environment variables in your CI/CD or orchestration platform to use the same scripts in deployed contexts.
+
+## Keep customer data out of this repository
+
+This repository is public. Customer documents, spreadsheets, device extracts, hostnames, workspace URLs, warehouse ids, service principal ids, secret scope names, staff names and email addresses never go in code, tests, fixtures, comments, docs or commit messages. Use placeholders such as `example-test.cloud.databricks.com`, keep real values in `.env` or a Databricks secret scope, and keep customer files in a git-ignored local `docs/` folder.
