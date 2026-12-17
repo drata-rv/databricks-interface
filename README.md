@@ -166,7 +166,7 @@ Useful flags:
 
 | Flag | Effect |
 |---|---|
-| `--local-users` | Load users from the local xlsx instead of `DATABRICKS_TABLE_USERS` (sandbox testing only) |
+| `--local-users` | Load users from `local-users.xlsx` in the working directory instead of `DATABRICKS_TABLE_USERS` (sandbox testing only) |
 | `--full` | Bypass `--limit` and process every user -- production sync |
 | `--test-mode` | Force all 5 monitoring fields to a passing state while keeping real identities |
 | `--sandbox` | Rewrite `personnelId` from `@corp.example` to `@sandbox.corp.example` before pushing |

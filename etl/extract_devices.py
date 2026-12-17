@@ -238,14 +238,13 @@ TABLE_REGISTRY = [
     # only -- transform.py has no reference to it, so it cannot reach the Drata push payload.
     TableSpec('antivirus_product',  'DATABRICKS_TABLE_ANTIVIRUS',           'prod', 'resource_id', False, True),
     TableSpec('firewall_product',   'DATABRICKS_TABLE_FIREWALL',            'prod', 'resource_id', False, True),
-    # Confirmed 2026-07-15 (SCCM Test Tables - Updated 7-15.xlsx): t_sccm_gs_encryptable_volume
+    # t_sccm_gs_encryptable_volume
     # feeds encryptionEnabled (protection_status0); t_sccm_gs_computer_system feeds a real
     # hardware model (model0), fixing the prior CPU-type-as-model bug.
     TableSpec('bitlocker',          'DATABRICKS_TABLE_BITLOCKER',           'prod', 'resource_id', False, False),
     TableSpec('computer_system',    'DATABRICKS_TABLE_COMPUTER_SYSTEM',     'prod', 'resource_id', False, False),
     # 2026-08-26: screensaver settings found under a differently-named table (there is no
-    # dedicated "screensaver" table) -- t_sccm_gs_desktop, confirmed from SCCM Test
-    # Tables-August.xlsx's "Desktop" sheet, carries screen_saver_active0/secure0/timeout0
+    # dedicated "screensaver" table) -- t_sccm_gs_desktop carries screen_saver_active0/secure0/timeout0
     # (the Control Panel\Desktop registry values SCCM inventories under that class name).
     TableSpec('screensaver',        'DATABRICKS_TABLE_SCREENSAVER',        'prod', 'resource_id', False, False),
     # Uncomment when Customer confirms table names:
@@ -594,7 +593,7 @@ def write_json(payload: List[Dict[str, Any]], output_path: Path) -> None:
         json.dump(payload, f, indent=2, default=str)
 
 
-_LOCAL_USERS_FILE = "SCCM Employees with Devices - Sandbox.xlsx"
+_LOCAL_USERS_FILE = "local-users.xlsx"
 
 
 def load_users_from_xlsx(path: str, netbios_filter: Optional[set] = None) -> List[Dict[str, Any]]:

@@ -152,8 +152,7 @@ def test_drata_secret_names_prod_uses_new_distinct_names_with_no_sandbox_overlap
 
 
 def test_merge_netbios_join_matches_lowercase_device_column():
-    """t_sccm_r_system's real column is netbios_name0 (lowercase, confirmed against SCCM Test
-    Tables-August.xlsx) -- the --local-users xlsx path's Netbios_Name0-keyed users must still
+    """t_sccm_r_system's real column is netbios_name0 (lowercase, confirmed against the live table) -- the --local-users xlsx path's Netbios_Name0-keyed users must still
     join against a live Databricks device row that only carries the lowercase key."""
     devices = [{'resource_id': 1, 'netbios_name0': 'NW123ABC'}]
     users = [{'Netbios_Name0': 'nw123abc'}]
