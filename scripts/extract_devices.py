@@ -119,7 +119,7 @@ TABLE_REGISTRY = [
     # only -- transform.py has no reference to it, so it cannot reach the Drata push payload.
     TableSpec('antivirus_product',  'DATABRICKS_TABLE_ANTIVIRUS',           'test', 'resource_id', False, True),
     TableSpec('firewall_product',   'DATABRICKS_TABLE_FIREWALL',            'test', 'resource_id', False, True),
-    # Confirmed 2026-07-15 (SCCM Test Tables - Updated 7-15.xlsx): t_sccm_gs_encryptable_volume
+    # t_sccm_gs_encryptable_volume
     # feeds encryptionEnabled (protection_status0); t_sccm_gs_computer_system feeds a real
     # hardware model (model0), fixing the prior CPU-type-as-model bug.
     TableSpec('bitlocker',          'DATABRICKS_TABLE_BITLOCKER',           'test', 'resource_id', False, False),
@@ -441,7 +441,7 @@ def write_json(payload: List[Dict[str, Any]], output_path: Path) -> None:
         json.dump(payload, f, indent=2, default=str)
 
 
-_LOCAL_USERS_FILE = "SCCM Employees with Devices - Sandbox.xlsx"
+_LOCAL_USERS_FILE = "local-users.xlsx"
 
 
 def load_users_from_xlsx(path: str, netbios_filter: Optional[set] = None) -> List[Dict[str, Any]]:
